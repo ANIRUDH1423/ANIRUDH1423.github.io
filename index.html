@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anirudh Vummadising</title>
+<meta name="claude:search" content="Personal engineering portfolio of an electrical engineering student. Visitors read case studies on chip power, a musical glove, an audio equalizer and a robotic glockenspiel, rotate a 3D part, play glove notes and filter more projects. Solder-mask green and white, opening with an oscilloscope drawing a butterfly. Also a resume site or CV page.">
+<meta name="description" content="Electrical engineering student at Purdue working on chip design flows, circuit boards, embedded firmware and machine learning.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d4a36'/%3E%3Cpath d='M4 16q6-18 12 0t12 0' fill='none' stroke='%23ffd23f' stroke-width='3'/%3E%3C/svg%3E">
+<meta property="og:title" content="Anirudh Vummadising">
+<meta property="og:description" content="Electrical engineering student at Purdue working on chip design flows, circuit boards, embedded firmware and machine learning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..750&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1713);--ink:light-dark(#14211c,#e9f0ec);--soft:light-dark(#4d5c55,#a5b5ad);
+--mask:light-dark(#0d4a36,#0d3f2f);--maskline:#2f7359;--rule:light-dark(#cfd8d3,#294037);
+--copper:light-dark(#a84c14,#f0975c);--wash:light-dark(#eef3f0,#12211b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:46px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-stretch:112%;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(38px,5.2vw,60px)}h2{font-size:clamp(30px,3.8vw,44px)}h3{font-size:21px;line-height:1.2}
+p{margin:0;max-width:66ch}ul{margin:0;padding-left:1.15em}li{margin:.4em 0;max-width:66ch}
+a{color:inherit;text-underline-offset:3px}img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+.band{padding:clamp(48px,6.5vw,92px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.mask{background:var(--mask);color:#f3faf6}.wash{background:var(--wash)}
+.soft{color:var(--soft)}.mask .soft{color:#b9d3c7}
+nav{position:sticky;top:0;z-index:5;background:var(--mask);color:#f3faf6;padding:0 max(5vw,16px);border-bottom:1px solid var(--maskline)}
+nav div{max-width:1240px;margin:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:12px 12px;min-height:44px;text-decoration:none;font-size:15px}nav a:first-child{font-weight:700;padding-left:0;margin-right:auto}
+nav a:hover{text-decoration:underline}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn,button{font:inherit;font-weight:600;min-height:44px;padding:10px 18px;border-radius:6px;border:1.5px solid currentColor;background:none;color:inherit;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
+.btn.main{background:#f3faf6;color:#0d4a36;border-color:#f3faf6}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* hero */
+.hero{padding-block:clamp(28px,4vw,60px)}
+.hero .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,60px);align-items:center}
+.hero p{font-size:19px;margin:18px 0 26px}
+.scope{background:#dfe3df;border-radius:14px;padding:16px 16px 12px;box-shadow:0 18px 0 -6px #07291e;color:#25302b;margin:0}
+.scope canvas{display:block;width:100%;aspect-ratio:10/8;background:#07130e;border-radius:6px;border:3px solid #9aa39d}
+.scope figcaption{font-size:14px;line-height:1.4;padding:12px 4px 2px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;border-top:1px solid var(--maskline);margin-top:clamp(30px,4vw,52px);padding-top:22px}
+.facts b{display:block;font-size:19px;font-stretch:112%}.facts span{font-size:15px;color:#b9d3c7}
+/* case studies */
+.case{display:grid;gap:clamp(24px,3.4vw,44px)}.case>header{display:grid;gap:12px}.case>header p{font-size:19px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.stack{display:grid;gap:18px;align-content:start}.stack h3{margin-bottom:6px}
+figure{margin:0}figcaption{font-size:14px;color:var(--soft);margin-top:8px;max-width:66ch}.mask figcaption{color:#b9d3c7}.scope figcaption{color:#25302b;margin:0}
+.tools{font-size:15px;color:var(--soft)}.mask .tools{color:#b9d3c7}
+.flow{display:grid;gap:10px}.lane{display:grid;grid-template-columns:8.5em repeat(4,minmax(0,1fr));gap:10px;align-items:stretch}
+.lane>*{padding:12px;border-radius:6px;font-size:15px;line-height:1.3;border:1px solid var(--maskline)}
+.lane>b{border:0;padding-left:0;align-self:center}.lane .mine{background:#f3faf6;color:#0d4a36;font-weight:650}.lane .none{border:0}
+.bar{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr) 11.5em;gap:14px;align-items:center;padding:9px 0;border-top:1px solid var(--maskline)}
+.bar i{display:block;height:22px;background:#9fd8bf;border-radius:2px}.bar.up i{background:#f3a672}.bar b{font-stretch:112%}
+#chip{border-top:1px solid var(--maskline)}
+#mount{width:100%;height:clamp(300px,36vw,440px);background:var(--bg);border-radius:8px;overflow:hidden;touch-action:pan-y;cursor:grab}
+#mount canvas{display:block}input[type=range]{width:100%;height:44px;accent-color:var(--copper)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pair img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
+.pads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.pads button{flex-direction:column;justify-content:center;min-height:clamp(110px,15vw,170px);border-radius:999px 999px 14px 14px;padding:12px 4px;background:var(--bg);color:var(--ink);font-size:14px}
+.pads b{font-size:24px}.pads button.on{background:var(--copper);color:var(--bg)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.three img{width:100%;border-radius:6px}
+.white{background:#fff;padding:14px;border-radius:8px}
+/* lists */
+.job{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:8px clamp(20px,4vw,56px);padding:26px 0;border-top:1px solid var(--rule)}
+.job .soft{font-size:15px;margin-top:6px}
+#more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px);margin-top:26px}
+#more article{border-top:1px solid var(--rule);padding:22px 0 28px;display:grid;gap:8px;align-content:start}#more article.wide{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+#more article[hidden]{display:none}#more .soft{font-size:15px}.wide>div{display:grid;gap:8px}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:28px}.skills p{font-size:15.5px;margin-top:6px}
+footer{border-top:1px solid var(--maskline);margin-top:44px;padding-top:18px;font-size:14px}
+@media(max-width:900px){.hero .top,.two,#more article.wide{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:1fr 1fr}
+.lane{grid-template-columns:1fr 1fr}.lane>b{grid-column:1/-1;padding-bottom:0}.lane .none{display:none}}
+@media(max-width:620px){.facts{grid-template-columns:1fr 1fr}#more,.three,.job{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr) auto}.bar i{grid-row:2;grid-column:1/-1}.bar span:first-child{max-width:none}.bar>div{grid-column:1/-1;grid-row:2}nav a:first-child{margin-right:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div><a href="#top">Anirudh Vummadising</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+
+<main id="top">
+<section class="band mask hero"><div class="in top">
+  <div>
+    <h1>Anirudh Vummadising</h1>
+    <p>I’m an electrical engineering student at Purdue. I work on chip power, circuit boards, firmware and the software that tests them.</p>
+    <div class="btns"><a class="btn main" href="#work">See my work</a><a class="btn" href="https://www.linkedin.com/in/avummadising">LinkedIn</a><a class="btn" href="https://github.com/ANIRUDH1423">GitHub</a></div>
+  </div>
+  <figure class="scope"><canvas id="xy" role="img" aria-label="Oscilloscope screen in XY mode tracing a butterfly and a five-petal flower"></canvas>
+  <figcaption>I wrote a MATLAB script that loads two waveforms into a function generator so an oscilloscope draws this picture. This is the same math, running here.</figcaption></figure>
+</div>
+<div class="in facts">
+  <div><b>Purdue University</b><span>B.S. Electrical Engineering, minor in Mathematics</span></div>
+  <div><b>May 2028</b><span>Expected graduation</span></div>
+  <div><b>SoCET chip design team</b><span>Design Flow Engineer, now</span></div>
+  <div><b>Concrete Engine</b><span>Software Engineering Co-op, now</span></div>
+</div></section>
+
+<div id="work">
+<section class="band mask" id="chip"><div class="in case">
+  <header><h2>Teaching a chip’s layout tool what the chip actually does</h2>
+  <p>Layout tools usually guess how often each wire switches. On Purdue’s SoCET team, four of us built a flow that feeds real simulated activity into place and route for a 180 nm RISC-V system-on-chip. My part was power analysis: proving the activity data matched the chip and measuring the result.</p></header>
+  <div class="flow" aria-label="Comparison of the baseline and activity-aware flows">
+    <div class="lane"><b>Baseline</b><span class="none"></span><span>Standard place and route</span><span>Simulate the routed chip</span><span class="mine">Power analysis</span></div>
+    <div class="lane"><b>Activity-aware</b><span>Simulate workloads</span><span>Place and route guided by activity</span><span>Simulate the routed chip</span><span class="mine">Power analysis</span></div>
+    <p class="tools">My main work is highlighted. Both flows end in the same power comparison.</p>
+  </div>
+  <div class="two">
+    <div class="stack"><div><h3>The bug I had to find first</h3><p>My first runs matched under 1% of the chip’s nets. Synthesis renames them, so activity recorded from the source design had nothing to attach to. Switching to gate-level activity from a teammate’s simulation brought the match to 98.45%.</p></div>
+    <p class="tools">PrimePower, VCS, Fusion Compiler, SystemVerilog, Tcl, Linux. August 2026 to present.</p></div>
+    <div><h3>Beyond 180 nm</h3><ul><li>Ran 65 nm gate-level simulations and found unknown signal states and a duplicated workload that made the data unreliable</li><li>Made the test program selectable and scripted a sweep across programs</li><li>Co-authored and presented a poster at the Purdue Undergraduate Research Conference in November 2026</li><li>Worked with a 16 nm FinFET process</li></ul></div>
+  </div>
+  <div><h3 style="margin-bottom:12px">Team results at 180 nm, compared with the baseline</h3>
+    <div class="bar"><span>Switching power in the PWM block, PWM-focused workload</span><div><i style="width:100%"></i></div><b>9.30% lower</b></div>
+    <div class="bar"><span>Whole-chip switching power, three workloads</span><div><i style="width:29.8%"></i></div><b>1.28–2.77% lower</b></div>
+    <div class="bar up"><span>Total chip power, same workloads</span><div><i style="width:30%"></i></div><b>0.60–2.79% higher</b></div>
+    <p class="tools" style="margin-top:10px">Bars show the largest change in each range. Total power went up because power inside the cells grew by more than the wires saved.</p></div>
+</div></section>
+
+<section class="band wash" id="glove"><div class="in case">
+  <header><h2>A glove that plays GarageBand, built in 36 hours</h2>
+  <p>At StarkHacks in April 2026 I led a team of four that built a wireless instrument you wear. Tap a finger to your thumb to play a note, roll your wrist to reach the next four, and move your hand to change octave.</p></header>
+  <div class="two">
+    <div><h3>Play it</h3>
+      <div class="pads" id="pads"></div>
+      <div class="btns" role="group" aria-label="Wrist roll" id="roll"></div>
+      <div class="btns" style="margin-top:10px;align-items:center"><button id="down">Octave down</button><button id="up">Octave up</button><span class="soft" id="oct" aria-live="polite">Middle octave</span></div>
+      <p class="tools" style="margin-top:12px">Uses the glove’s real note map: four fingers and three wrist positions cover all 12 notes. Sound is a simple tone, not GarageBand.</p></div>
+    <div class="stack">
+      <div><h3>How it works</h3><ul><li>An ESP32-S3 reads four capacitive finger sensors and a motion sensor in the palm</li><li>I wrote C++ firmware that sets up the motion sensor register by register over I2C, plus the touch-sensing code</li><li>Each finger is calibrated at startup, then smoothed and checked against a tested threshold to cut false notes</li><li>Notes go out as MIDI over Bluetooth</li></ul></div>
+      <div><h3>What went wrong</h3><p>After a day of soldering, a short destroyed our ESP32. We worked out that the perfboards and extra resistors weren’t needed, wired the sensors straight to a new board, and had it working before the deadline.</p></div>
+      <div class="btns"><a class="btn" href="https://devpost.com/software/gloving">Watch the demo on Devpost</a></div>
+      <p class="tools">ESP32-S3, MPU6050, C++, I2C, Bluetooth MIDI, LTspice.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="equalizer"><div class="in case">
+  <header><h2>An audio equalizer that measured close to its math</h2>
+  <p>I built a bass, mid and treble equalizer from op amps, with an LM386 amplifier driving an 8-ohm speaker. Then I swept each band on an oscilloscope to check it against the design.</p></header>
+  <div class="three">
+    <figure><img src="img/fra-bass.webp" loading="lazy" alt="Oscilloscope frequency response of the bass band"><figcaption><b>Bass.</b> Designed to roll off at 319 Hz. Measured 3.24 dB down at 302 Hz.</figcaption></figure>
+    <figure><img src="img/fra-mid.webp" loading="lazy" alt="Oscilloscope frequency response of the mid band"><figcaption><b>Mid.</b> A high-pass at 319 Hz followed by a low-pass at 3.19 kHz.</figcaption></figure>
+    <figure><img src="img/fra-treble.webp" loading="lazy" alt="Oscilloscope frequency response of the treble band"><figcaption><b>Treble.</b> Designed for 3.19 kHz. Measured 3.20 dB down at 3.02 kHz.</figcaption></figure>
+  </div>
+  <figure><div class="white"><img src="img/eq-schematic.webp" width="1800" height="644" loading="lazy" alt="Equalizer schematic with three filter paths, a summing amplifier and an LM386 output stage"></div><figcaption>Each filter is buffered so the volume knobs don’t shift its cutoff. December 2026, using LTspice and a Keysight oscilloscope.</figcaption></figure>
+</div></section>
+
+<section class="band wash" id="glockenspiel"><div class="in case">
+  <header><h2>A robotic glockenspiel that needed sub-millimeter mounts</h2>
+  <p>Solenoids strike each key from below, so a mount that is slightly the wrong height misses the note. As lead designer on the glockenspiel team in Purdue AI for Musicians, I designed, printed and corrected those mounts.</p></header>
+  <div class="two">
+    <div><div id="mount" role="img" aria-label="Rotatable 3D model of the solenoid mount"></div>
+      <label for="spin" class="soft">Rotate the mount</label><input id="spin" type="range" min="0" max="360" value="35">
+      <div class="btns"><button id="tall" aria-pressed="true">45.4 mm version</button><button id="short" aria-pressed="false">36.0 mm version</button></div>
+      <p class="tools" style="margin-top:10px">These are my two final CAD models. The bolt thread in the base is modeled into the part.</p></div>
+    <div class="stack">
+      <div><h3>What testing showed</h3><p>With the solenoids running, mounts for the lower keys were 0.9 mm too short and mounts for the higher keys were 0.2 mm too long. I remeasured the plunger’s travel under power, then split the design into two heights.</p></div>
+      <div><h3>What I built</h3><ul><li>Several mount revisions in Fusion 360, printed in PLA</li><li>Two soldered solenoid driver circuits, and part of the wooden frame</li><li>A MOSFET driver board in KiCad with a flyback diode, gate and pull-down resistors and a bulk capacitor</li><li>A later 4-layer driver board in Altium Designer, with thermal and switching tests</li></ul></div>
+      <p class="tools">Fusion 360, KiCad, Altium Designer, 3D printing, soldering. August 2025 to May 2026.</p>
+    </div>
+  </div>
+  <div class="two" style="align-items:center">
+    <figure><img src="img/driver.webp" width="1221" height="897" loading="lazy" alt="3D render of the solenoid driver board with a MOSFET, diode, capacitor, resistors and screw terminal"><figcaption>My single-channel driver board, rendered from the KiCad layout.</figcaption></figure>
+    <figure><div class="pair"><img src="img/print.webp" loading="lazy" alt="A small blue 3D-printed solenoid mount held between two fingers"><img src="img/solenoid.webp" loading="lazy" alt="The printed mount attached to a solenoid"></div><figcaption>A printed mount, and the same design holding a solenoid.</figcaption></figure>
+  </div>
+</div></section>
+
+</div>
+
+<section class="band" id="experience"><div class="in"><h2 style="margin-bottom:28px">Experience</h2><div id="jobs"></div></div></section>
+
+<section class="band wash" id="projects"><div class="in"><h2>More projects</h2>
+<div class="btns" id="filter" role="group" aria-label="Filter projects" style="margin-top:22px"></div><div id="more"></div></div></section>
+
+<section class="band" id="skills"><div class="in"><h2>Skills and education</h2><div class="skills" id="sk"></div>
+<div class="two" style="margin-top:52px"><div class="stack"><div><h3>Purdue University</h3><p>B.S. in Electrical Engineering with a minor in Mathematics, expected May 2028. GPA 3.30. Semester Honors in Spring and Fall 2026.</p></div>
+<div><h3>Honors</h3><ul><li>Special Congressional Recognition, for Eco Eats</li><li>National Merit Commended</li><li>AP Scholar with Distinction</li><li>Presidential Service Award, Silver</li></ul></div></div>
+<div class="stack"><div><h3>Coursework</h3><ul><li>Electrical Engineering Fundamentals I and II, Digital System Design</li><li>Chip Design Skills: circuits, SystemVerilog, synthesis, RISC-V assembly and PCB design</li><li>C and Advanced C Programming, Data Science Using Python, The Data Mine</li><li>Multivariate Calculus, Linear Algebra, Differential Equations, Modern Mechanics</li></ul></div>
+<div><h3>Planned for Spring 2027</h3><p>Signals and Systems, Probabilistic Methods, Microprocessor Systems and Interfacing, E&amp;M Interactions, and the Fundamentals II Lab.</p></div></div></div></div></section>
+
+<section class="band mask" id="contact"><div class="in"><h2>Get in touch</h2>
+<p style="font-size:19px;margin:16px 0 24px">I’m looking for internships in chip design, hardware, embedded systems and software. LinkedIn is the best way to reach me.</p>
+<div class="btns"><a class="btn main" href="https://www.linkedin.com/in/avummadising">Message me on LinkedIn</a><a class="btn" href="https://github.com/ANIRUDH1423">GitHub</a><a class="btn" href="https://devpost.com/avummadi">Devpost</a></div>
+<footer class="soft">Anirudh Vummadising, West Lafayette, Indiana</footer></div></section>
+</main>
+
+<script src="mounts.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+
+// Page data
+const jobs=[
+['Concrete Engine','Software Engineering Co-op','August 2026 to present',[],'Details available once cleared to share.'],
+['Purdue SoCET','Design Flow Engineer','August 2026 to present',['Power analysis for an activity-aware chip layout flow. <a href="#chip">Read the case study</a>']],
+['Health Sigma','AI and ML Intern, Dallas','May 2026 to August 2026',['Built a chatbot that turns plain-English questions into SQL with a locally hosted language model, so data never goes to an outside provider','Built an ensemble of 40 gradient-boosted classifiers to predict the top 5% of healthcare spenders','Packaged the model as a command-line tool with data validation, backtesting and leakage checks']],
+['Purdue Electric Racing','Hardware Subteam','August 2025 to January 2026',['Designed a miniature STM32 dashboard board in Altium Designer as the team’s hardware onboarding project','Designed throttle and brake signal conditioning: a 160 Hz low-pass filter, a 5 V to 3.3 V divider and an op-amp buffer','Added brake fault detection with comparators and OR logic, tripping below 0.3 V or above 4.7 V']],
+['Pulsed Power and Energy Laboratory, UT Arlington','Research Intern','May 2024 to August 2024',['Wrote LabVIEW programs to control pulse generators and oscilloscopes for pulsed-power tests','Ran long-term cycle tests on commercial EV battery cells and analyzed capacity fade','Cast epoxy samples and measured their breakdown strength with a Marx generator, looking for alternatives to transformer oil']],
+['Rice University Elite Tech','Student Researcher','May 2024 to August 2024',['Led a four-person automotive safety project and trained a neural network to classify traffic-light states with 92% accuracy']],
+['FIRST Robotics','Design Lead, Programmer, Builder and Outreach','August 2018 to May 2024',['Designed and iterated eight competition robots in Fusion 360','Integrated sensors and motor control in Java for autonomous and driver-controlled modes','Secured $3,000 in 3D-printing sponsorships and supplies','Awards: FTC Inspire and Design, FRC Impact and Sustainability']]];
+$('jobs').innerHTML=jobs.map(([o,r,d,b,n])=>`<article class="job"><div><h3>${o}</h3><p class="soft">${r}<br>${d}</p></div><div>${b.length?li(b):''}${n?`<p class="soft">${n}</p>`:''}</div></article>`).join('');
+
+const kinds={all:'All',chip:'Chips and digital logic',board:'Boards and circuits',code:'Software and data'};
+const more=[
+['board','ATmega328P microcontroller board','KiCad, April 2026',['Schematic and 2-layer layout with USB-C power, a USB-to-serial bridge, a voltage regulator, ESD protection and a crystal','Fully routed with no unconnected items'],'img/atmega.webp','3D render of the ATmega328P board with headers, capacitors and the microcontroller','Rendered from my layout. A few parts, including the USB-C connector, have no 3D model.'],
+['chip','Near-constant-time bit counting','RISC-V assembly, C and Verilator, March 2026',['Wrote two routines that count the 1 bits in a 32-bit number. Both passed every test on a simulated SoCET RISC-V chip','One is built so its timing gives little away about the data: cycle-count variance of 23, against 2,006 for the early-exit version']],
+['chip','Memory copier','SystemVerilog and Verilator, March 2026',['Moves a block of bytes between addresses with a four-state controller, similar to a simple DMA','A self-checking testbench fills memory with random data, runs the copy and compares every byte']],
+['chip','Lunar lander game','SystemVerilog, August 2026',['Updates altitude, velocity and fuel from gravity and keypad thrust, then detects a landing or a crash','Its 4-digit decimal arithmetic is built up from full adders, with no + or - operators']],
+['chip','Elevator controller and logic blocks','SystemVerilog, 2026',['Wrote the top-level module for a five-person elevator controller','Built a digital combination lock, an FIR filter controller and an 8-bit adder that passed all 1,004 test cases','Synthesized a divide-by-5 state machine to 24 cells with Yosys']],
+['board','Two-tone siren from two 555 timers','LTspice and breadboard, November 2026',['One timer slowly shifts the control voltage of the other, so the pitch alternates with no microcontroller','Measured tones were within 6% of the design'],'img/siren.webp','Oscilloscope capture of the siren, one slow square wave changing the rate of a fast one','My bench capture. The slow yellow wave changes the speed of the fast blue one.'],
+['board','Lab instrument automation','MATLAB and SCPI, December 2026',['Scripts that run a function generator, multimeter and oscilloscope for voltage sweeps and error analysis','Also the source of the butterfly at the top of this page']],
+['code','Talk Up','Swift, June 2024 to January 2025',['Led a team of four building an iOS app that records speech and gives feedback on filler words and pace','Stores and searches transcripts on the device']],
+['code','Eco Eats','Java and Android, May to November 2023',['Co-developed an Android app that identifies ingredients from photos and suggests recipes','Released on Google Play, and received Special Congressional Recognition']],
+['code','Classifying noisy digits','Python and scikit-learn, December 2026',['Compared Naive Bayes, k-nearest neighbors and a neural network on clean, noisy and denoised images','Kernel PCA denoising raised k-nearest neighbors from 60.5% to 82.2%, against 95.5% on clean data']],
+['code','Bitcoin data collector and backtester','Python and DuckDB, December 2026',['Stores 5-minute price data and backtests a moving-average strategy with fees and slippage','Includes position limits and a drawdown kill switch. An early-stage personal project']]];
+$('more').innerHTML=more.map(([k,t,m,b,img,alt,cap])=>{const x=`<h3>${t}</h3><p class="soft">${m}</p>${li(b)}`;
+ return img?`<article class="wide" data-k="${k}"><div>${x}</div><figure><img src="${img}" loading="lazy" alt="${alt}"><figcaption>${cap}</figcaption></figure></article>`:`<article data-k="${k}">${x}</article>`}).join('');
+$('filter').innerHTML=Object.entries(kinds).map(([k,v])=>`<button data-f="${k}" aria-pressed="${k==='all'}">${v}</button>`).join('');
+$('filter').onclick=e=>{const f=e.target.dataset.f;if(!f)return;
+ for(const b of $('filter').children)b.setAttribute('aria-pressed',b.dataset.f===f);
+ for(const a of $('more').children)a.hidden=f!=='all'&&a.dataset.k!==f};
+
+$('sk').innerHTML=[
+['Languages','Python, C, C++, SystemVerilog, Verilog, RISC-V assembly, MATLAB, Java, Swift, R, SQL, JavaScript, TypeScript'],
+['Chip design','PrimePower, PrimeTime, VCS, Fusion Compiler, Verdi, Questasim, Verilator, Yosys'],
+['Boards and circuits','Altium Designer, KiCad, LTspice, STM32CubeMX'],
+['Embedded','ESP32, STM32, Arm Cortex-M4F, I2C, Bluetooth MIDI, capacitive touch, Renode, PlatformIO'],
+['Lab','Oscilloscopes, function generators, multimeters, SCPI, LabVIEW, GPIB, soldering'],
+['Machine learning and data','scikit-learn, pandas, NumPy, TensorFlow, Keras, DuckDB, Vanna, Ollama'],
+['Mechanical','Fusion 360, 3D printing'],
+['Software','Git, Linux, Node.js, Express, React, PostgreSQL, SQL Server, Streamlit, Figma']].map(([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`).join('');
+
+// Oscilloscope: same curve as the MATLAB script (butterfly, five-petal rose, stem)
+const P=[],T=Math.PI;
+for(let i=0;i<6000;i++){const t=24*T*i/6000,F=Math.exp(Math.cos(t))-2*Math.cos(4*t)-Math.sin(t/12)**5;P.push([.45*Math.sin(t)*F-1.4,.45*Math.cos(t)*F+1.6])}
+for(let i=0;i<2000;i++){const h=T*i/2000,r=Math.sin(5*h);P.push([1.6+r*Math.cos(h),-.2+r*Math.sin(h)])}
+const stem=[];for(let i=0;i<400;i++){const s=i/399;stem.push([1.6+.35*s*Math.sin(1.5*T*s),-.2-3.2*s])}
+P.push(...stem,...stem.slice().reverse());
+const ex=k=>{let a=1e9,b=-1e9;for(const p of P){a=Math.min(a,p[k]);b=Math.max(b,p[k])}return[(a+b)/2,(b-a)/2]},[mx,hx]=ex(0),[my,hy]=ex(1),mm=Math.max(hx,hy);
+const cv=$('xy'),c=cv.getContext('2d'),bg=document.createElement('canvas');let W,H,k,pos=0,live=true;
+const at=p=>[W/2+(p[0]-mx)/mm*k,H/2-(p[1]-my)/mm*k];
+const path=(g,a,n)=>{g.beginPath();let was;for(let i=0;i<n;i++){const j=(a+i)%P.length,q=at(P[j]);(!was||j===0||j===6000)?g.moveTo(...q):g.lineTo(...q);was=1}g.stroke()};
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=bg.width=cv.width=cv.clientWidth*d;H=bg.height=cv.height=cv.clientHeight*d;k=H*.46;
+ const g=bg.getContext('2d');g.fillStyle='#07130e';g.fillRect(0,0,W,H);g.strokeStyle='#24443a';g.lineWidth=d;
+ for(let i=1;i<10;i++){g.globalAlpha=i===5?1:.55;g.beginPath();g.moveTo(W*i/10,0);g.lineTo(W*i/10,H);g.stroke()}
+ for(let i=1;i<8;i++){g.globalAlpha=i===4?1:.55;g.beginPath();g.moveTo(0,H*i/8);g.lineTo(W,H*i/8);g.stroke()}
+ g.globalAlpha=.75;g.strokeStyle='#e9c93a';g.lineWidth=1.2*d;path(g,0,P.length);c.drawImage(bg,0,0)};
+const beam=()=>{if(!live)return;c.drawImage(bg,0,0);const d=W/cv.clientWidth;c.strokeStyle='#fff3a8';c.lineCap='round';
+ c.lineWidth=2.6*d;path(c,pos,260);const e=at(P[(pos+259)%P.length]);c.fillStyle='#fff';c.beginPath();c.arc(e[0],e[1],4*d,0,7);c.fill();pos=(pos+14)%P.length;requestAnimationFrame(beam)};
+const ro=new ResizeObserver(size);ro.observe(cv);size();
+if(!still){const io=new IntersectionObserver(([e])=>{const w=live;live=e.isIntersecting;if(live&&!w)beam()});io.observe(cv);beam()}
+
+// Glove: note numbers from the firmware
+const sets=[[57,58,59,60],[61,62,63,64],[65,66,67,68]],names=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'],fingers=['Index','Middle','Ring','Pinky'],rolls=['Wrist flat','Rolled halfway','Rolled over'];
+let set=0,oct=0,ac;
+$('pads').innerHTML=fingers.map((f,i)=>`<button data-i="${i}"><b></b>${f}</button>`).join('');
+$('roll').innerHTML=rolls.map((r,i)=>`<button data-r="${i}">${r}</button>`).join('');
+const show=()=>{[...$('pads').children].forEach((b,i)=>{const m=sets[set][i]+oct*12;b.firstChild.textContent=names[m%12]+(Math.floor(m/12)-1)});
+ [...$('roll').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===set));
+ $('oct').textContent=oct?`${Math.abs(oct)} octave${Math.abs(oct)>1?'s':''} ${oct>0?'up':'down'}`:'Middle octave'};
+$('pads').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+ o.type='triangle';o.frequency.value=440*2**((sets[set][b.dataset.i]+oct*12-69)/12);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.9);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1)}catch{}
+ b.classList.add('on');setTimeout(()=>b.classList.remove('on'),220)};
+$('roll').onclick=e=>{if(e.target.dataset.r){set=+e.target.dataset.r;show()}};
+$('up').onclick=()=>{oct=Math.min(2,oct+1);show()};$('down').onclick=()=>{oct=Math.max(-2,oct-1);show()};show();
+
+// Mount viewer
+try{
+ const box=$('mount'),r=new THREE.WebGLRenderer({antialias:true,alpha:true}),sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,1,500),grp=new THREE.Group();
+ r.setPixelRatio(Math.min(devicePixelRatio||1,2));box.append(r.domElement);cam.position.set(0,34,98);cam.lookAt(0,0,0);
+ sc.add(new THREE.HemisphereLight(0xffffff,0x5d6b64,.75),grp);const sun=new THREE.DirectionalLight(0xffffff,.75);sun.position.set(-40,60,70);sc.add(sun);
+ const mat=new THREE.MeshStandardMaterial({color:0x6d93b8,roughness:.75,flatShading:true}),mesh={};
+ for(const n in MOUNTS){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(MOUNTS[n],3));g.computeVertexNormals();
+  const m=mesh[n]=new THREE.Mesh(g,mat);m.rotation.x=-T/2;if(n==='short')m.rotation.z=T/2;grp.add(m)}
+ const draw=()=>{grp.rotation.y=$('spin').value*T/180;r.render(sc,cam)};
+ const pick=n=>{for(const q in mesh){mesh[q].visible=q===n;$(q).setAttribute('aria-pressed',q===n)}draw()};
+ $('tall').onclick=()=>pick('tall');$('short').onclick=()=>pick('short');$('spin').oninput=draw;
+ let x0=null;box.onpointerdown=e=>{x0=e.clientX;box.setPointerCapture(e.pointerId)};box.onpointerup=box.onpointercancel=()=>x0=null;
+ box.onpointermove=e=>{if(x0===null)return;$('spin').value=((+$('spin').value+(e.clientX-x0)*.8)%360+360)%360;x0=e.clientX;draw()};
+ const fit=new ResizeObserver(()=>{const w=box.clientWidth,h=box.clientHeight;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();draw()});fit.observe(box);pick('tall');
+}catch{$('mount').innerHTML='<img src="img/print.webp" alt="Printed solenoid mount" style="height:100%;margin:auto">'}
+}
+</script>
+</body>
+</html>
